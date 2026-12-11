@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact us | Muraya Prime Properties</title>
+<meta name="description" content="Get in touch with Muraya Prime Properties to buy, sell, or rent property in Kenya. Call, email, or visit our office. Book a free consultation today.">
+<link rel="icon" href="images/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap bar"><a class="logo" href="index.html"><img src="logo.png" alt="Muraya Prime Properties" width="74" height="68"></a>
+<button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="properties.html">Properties</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html" aria-current="page">Contact</a></nav></div></header>
+<main>
+<section class="banner"><div class="wrap"><h1>Contact us</h1><p>Ask about a property, book a viewing or request a quotation.</p></div></section><section class="sec"><div class="wrap two"><form class="form" id="contactForm"><div><label for="cname">Your name</label><input id="cname" required autocomplete="name"></div><div><label for="cphone">Phone number</label><input id="cphone" type="tel" required autocomplete="tel"></div><div><label for="cmsg">How can we help?</label><textarea id="cmsg" rows="5" required></textarea></div><button class="btn" type="submit">Send on WhatsApp</button></form>
+<div><h2>Reach us directly</h2><p class="mut" style="margin-top:14px">Phone: <span data-site="phoneShow"></span><br>Email: <span data-site="email"></span><br>Office: <span data-site="address"></span></p></div></div></section>
+
+<section class="sec map-sec">
+  <div class="wrap">
+    <h2>Find our office</h2>
+    <p class="mut" id="mapAddr"></p>
+    <div class="map-box">
+      <iframe id="officeMap" title="Map showing the Muraya Prime Properties office"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <p class="map-note" id="mapNote" hidden>Map shows the general area. Our exact office pin will be added soon, so please call us for directions.</p>
+    <div class="map-actions">
+      <a class="btn" id="mapDir" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn alt" id="mapOpen" target="_blank" rel="noopener">Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer"><div class="wrap"><span>&copy; 2026 Muraya Prime Properties. All rights reserved.</span><span><span data-site="phoneShow"></span> &middot; <span data-site="email"></span></span></div></footer>
+<a class="wa" data-wa="Hello, I would like to ask about a property." target="_blank" rel="noopener">WhatsApp us</a>
+
+
+<script src="data.js"></script>
+<script>
+/* ===== OFFICE LOCATION: edit only this block ===== */
+const OFFICE = {
+  confirmed: false,                          // change to true once the client confirms
+  search: "Kiambu Town, Kiambu County, Kenya", // placeholder area (used while lat/lng are empty)
+  lat: null,                                 // e.g. -1.171234
+  lng: null,                                 // e.g. 36.835678
+  label: "Muraya Prime Properties"
+};
+/* ================================================= */
+(function () {
+  var hasPin = OFFICE.lat !== null && OFFICE.lng !== null;
+  var place = hasPin ? OFFICE.lat + "," + OFFICE.lng : OFFICE.search;
+  var q = encodeURIComponent(place);
+  var zoom = (hasPin && OFFICE.confirmed) ? 17 : 13;
+  document.getElementById("officeMap").src =
+    "https://www.google.com/maps?q=" + q + "&z=" + zoom + "&output=embed";
+  document.getElementById("mapDir").href =
+    "https://www.google.com/maps/dir/?api=1&destination=" + q;
+  document.getElementById("mapOpen").href =
+    "https://www.google.com/maps/search/?api=1&query=" + q;
+  document.getElementById("mapNote").hidden = !!(OFFICE.confirmed && hasPin);
+  var a = document.querySelector('[data-site="address"]');
+  document.getElementById("mapAddr").textContent = a ? a.textContent : "";
+})();
+</script>
+
+
+<script src="main.js"></script>
+</body>
+</html>

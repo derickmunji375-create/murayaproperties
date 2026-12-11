@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Land & House Sales, Property Management | Muraya Prime Properties</title>
+<meta name="description" content="Buy, sell, or manage property with Muraya Prime Properties. Verified plots, quality homes, valuation, and legal support in [location]. Book a free consultation.">
+<link rel="icon" href="images/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+/* compact animated services list (you can move this block into style.css) */
+.svc-sec{padding:30px 0 40px}
+.svc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:12px;align-items:start}
+.svc{
+    position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;
+    opacity:0;
+    animation:svcRise .65s cubic-bezier(.2,.75,.25,1) both;
+    animation-delay:calc(var(--i) * 90ms + 150ms);
+    transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+/* soft light sweep across each tile as it lands */
+.svc::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(100deg,transparent 30%,#14532d14 50%,transparent 70%);
+    transform:translateX(-120%);
+    animation:svcSweep .9s ease-out forwards;
+    animation-delay:calc(var(--i) * 90ms + 500ms);
+}
+.svc-btn{
+    display:flex;align-items:center;gap:14px;width:100%;min-height:64px;
+    padding:12px 16px 12px 18px;margin:0;background:none;border:0;
+    font:600 15.5px/1.3 Inter,system-ui,sans-serif;color:var(--ink);text-align:left;cursor:pointer;
+}
+.svc-btn:focus-visible{outline-offset:-3px}
+.svc-ico{
+    flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--g);
+    transform:scale(0);
+    animation:svcPop .5s cubic-bezier(.34,1.56,.64,1) forwards;
+    animation-delay:calc(var(--i) * 90ms + 350ms);
+    transition:background .25s,color .25s;
+}
+.svc-ico svg{width:20px;height:20px}
+.svc-chev{flex:0 0 auto;margin-left:auto;width:16px;height:16px;color:var(--g);transition:transform .3s}
+.svc:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0e3f2220;border-color:var(--g)}
+.svc:hover .svc-ico,.svc.open .svc-ico{background:var(--g);color:#fff}
+.svc.open{border-color:var(--g)}
+.svc.open .svc-chev{transform:rotate(180deg)}
+/* short explanation that slides open */
+.svc-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.svc.open .svc-more{grid-template-rows:1fr}
+.svc-more>div{overflow:hidden}
+.svc-more p{margin:0;padding:0 18px 16px 70px;color:var(--mut);font-size:14.5px;line-height:1.55;visibility:hidden;opacity:0;transition:opacity .3s,visibility .3s}
+.svc.open .svc-more p{visibility:visible;opacity:1}
+@keyframes svcRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes svcSweep{to{transform:translateX(120%)}}
+@keyframes svcPop{to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){
+    .svc,.svc::after,.svc-ico{animation:none;opacity:1;transform:none}
+    .svc::after{display:none}
+    .svc-more,.svc-more p,.svc-chev{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap bar"><a class="logo" href="index.html"><img src="logo.png" alt="Muraya Prime Properties" width="74" height="68"></a>
+<button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav">&#9776;</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="properties.html">Properties</a><a href="services.html" aria-current="page">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<main>
+<section class="banner"><div class="wrap"><h1>Our services</h1><p>Everything you need from the first search to the final transaction.</p></div></section>
+
+<section class="svc-sec" aria-label="Services we offer"><div class="wrap">
+<ul class="svc-list">
+
+<li class="svc" style="--i:0">
+<button class="svc-btn" type="button" aria-expanded="false" aria-controls="svc-d0"><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg></span>Property sales and purchases<svg class="svc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="svc-more" id="svc-d0"><div><p>Buying or selling a home, plot or commercial property? We handle the search, the pricing and the paperwork so the deal is clear and secure.</p></div></div>
+</li>
+
+<li class="svc" style="--i:1">
+<button class="svc-btn" type="button" aria-expanded="false" aria-controls="svc-d1"><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M17 6l3 3M14 9l2 2"/></svg></span>Residential and commercial rentals<svg class="svc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="svc-more" id="svc-d1"><div><p>From apartments and family homes to shops and offices, we match you with rentals that fit your budget and your needs.</p></div></div>
+</li>
+
+<li class="svc" style="--i:2">
+<button class="svc-btn" type="button" aria-expanded="false" aria-controls="svc-d2"><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span>Land and plot investment<svg class="svc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="svc-more" id="svc-d2"><div><p>Looking to grow your money? We guide you to well-located land and plots with real potential, so you invest with confidence.</p></div></div>
+</li>
+
+<li class="svc" style="--i:3">
+<button class="svc-btn" type="button" aria-expanded="false" aria-controls="svc-d3"><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v3a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></span>Property marketing and advertising<svg class="svc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="svc-more" id="svc-d3"><div><p>Selling or letting out? We showcase your property to the right buyers and tenants so it gets noticed and moves faster.</p></div></div>
+</li>
+
+<li class="svc" style="--i:4">
+<button class="svc-btn" type="button" aria-expanded="false" aria-controls="svc-d4"><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></svg></span>Property letting and leasing<svg class="svc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="svc-more" id="svc-d4"><div><p>Property owners, we find reliable tenants and handle the leasing process, so your property earns without the stress.</p></div></div>
+</li>
+
+<li class="svc" style="--i:5">
+<button class="svc-btn" type="button" aria-expanded="false" aria-controls="svc-d5"><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg></span>Organised physical viewings<svg class="svc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="svc-more" id="svc-d5"><div><p>See it before you decide. We arrange convenient site visits and walk you through each property in person.</p></div></div>
+</li>
+
+<li class="svc" style="--i:6">
+<button class="svc-btn" type="button" aria-expanded="false" aria-controls="svc-d6"><span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></svg></span>Real estate consultancy and guidance<svg class="svc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="svc-more" id="svc-d6"><div><p>Not sure where to start? Our team gives honest, practical advice on the market, prices and your next best move.</p></div></div>
+</li>
+
+</ul>
+</div></section>
+
+
+
+
+</main>
+<!-- How it works -->
+
+
+<!-- Areas + promise -->
+<section class="sec">
+  <div class="wrap two">
+    <div>
+      <h2>Areas we cover</h2>
+      <p class="mut" style="margin-top:10px">Our main areas of operation include:</p>
+      <ul class="areas">
+        <li>Nairobi</li><li>Kajiado</li><li>Ngong</li><li>Kerarapon</li><li>Vet-Ngong</li><li>Surrounding areas</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Our promise</h2>
+      <ul class="promise">
+        <li><strong>Verified listings</strong><span>Every property is checked before it is listed.</span></li>
+        <li><strong>Title deed checks</strong><span>We help confirm ownership before you pay.</span></li>
+        <li><strong>Free consultation</strong><span>Talk it through with us at no cost.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Call to action -->
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="foot-name" href="index.html">Muraya Prime Properties</a>
+        <p class="foot-tag">Homes, plots and rentals in Kenya</p>
+        <p class="foot-desc">Trusted property sales and lettings, with clear information and honest guidance from first viewing to final handover.</p>
+        <p class="foot-addr"><span data-site="address"></span></p>
+      </div>
+
+      <div class="foot-col">
+        <h3>Explore</h3>
+        <a href="index.html">Home</a>
+        <a href="properties.html">Properties</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="foot-col">
+        <h3>Services</h3>
+        <a href="properties.html">Buy a property</a>
+        <a href="properties.html">Rent a property</a>
+        <a href="services.html">Sell with us</a>
+        <a href="contact.html">Book a viewing</a>
+        <a href="contact.html">Request a quotation</a>
+      </div>
+
+      <div class="foot-col">
+        <h3>Get in touch</h3>
+        <p class="foot-line"><span data-site="phoneShow"></span></p>
+        <p class="foot-line"><span data-site="email"></span></p>
+        <a href="contact.html">Find our office</a>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>&copy; 2026 Muraya Prime Properties. All rights reserved.</span>
+      <span>Nairobi, Kenya</span>
+      
+    </div>
+  </div>
+</footer>
+<a class="wa" data-wa="Hello, I would like to ask about a property." target="_blank" rel="noopener">WhatsApp us</a>
+<script src="data.js"></script>
+<script src="main.js"></script>
+<script>
+/* services: click a tile to open its short explanation (one open at a time) */
+(function(){
+  var items=document.querySelectorAll('.svc');
+  items.forEach(function(li){
+    var btn=li.querySelector('.svc-btn');
+    btn.addEventListener('click',function(){
+      var willOpen=!li.classList.contains('open');
+      items.forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('.svc-btn').setAttribute('aria-expanded','false');
+      });
+      if(willOpen){
+        li.classList.add('open');
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
