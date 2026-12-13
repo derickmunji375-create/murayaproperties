@@ -517,3 +517,57 @@ body.gal-open{overflow:hidden}
 .promise strong{font-size:16px}
 .promise span{color:var(--mut);font-size:14.5px}
 .promise li{padding-left:28px}
+
+
+/* filter labels */
+.flabel{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--g);margin-bottom:8px}
+.flabel::before{content:"";width:18px;height:2px;border-radius:2px;background:var(--g)}
+
+/* filter dropdowns */
+.filters select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:40px;border:1.5px solid #b9c9bf;transition:border-color .2s,box-shadow .2s;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2314532D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center/12px}
+.filters select:hover{border-color:var(--g)}
+.filters select:focus{border-color:var(--g);box-shadow:0 0 0 3px #14532d26}
+
+
+/* ---------- custom filter dropdowns ---------- */
+.filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dd{position:relative}
+
+/* the real select stays in the page but invisible */
+.filters .dd-native{position:absolute;left:0;bottom:0;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:.01;pointer-events:none;background:none}
+
+.dd-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:0 14px;font:inherit;font-weight:600;color:var(--ink);background:#fff;border:1.5px solid #b9c9bf;border-radius:10px;cursor:pointer;text-align:left;transition:border-color .2s,box-shadow .2s,background .2s}
+.dd-val{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-btn::after{content:"";flex:0 0 auto;width:8px;height:8px;border-right:2px solid var(--g);border-bottom:2px solid var(--g);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.dd.open .dd-btn::after{transform:rotate(225deg) translate(-2px,-2px)}
+@media(hover:hover){.dd-btn:hover{border-color:var(--g)}}
+.dd.open .dd-btn{border-color:var(--g);box-shadow:0 0 0 3px #14532d26}
+.dd.set .dd-btn{border-color:var(--g);background:var(--soft);color:var(--g)}
+
+/* the list (desktop: a card under the button) */
+.dd-panel{position:absolute;top:calc(100% + 6px);left:0;min-width:100%;width:max-content;max-width:300px;max-height:300px;overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 14px 34px #0e3f2230;z-index:60;animation:ddIn .16s ease}
+.dd-panel[hidden]{display:none}
+.dd-head{display:none}
+.dd-list{list-style:none;margin:0;padding:0}
+.dd-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:8px;font-size:15px;color:var(--ink);cursor:pointer}
+@media(hover:hover){.dd-list li:hover{background:var(--soft)}}
+.dd-list li:focus-visible{background:var(--soft);outline:none}
+.dd-list li[aria-selected="true"]{background:var(--soft);color:var(--g);font-weight:600}
+.dd-list li[aria-selected="true"]::after{content:"\2713";font-weight:700}
+
+.dd-backdrop{display:none}
+@keyframes ddIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes ddPop{from{opacity:0;scale:.94}to{opacity:1;scale:1}}
+
+/* phones: smaller labels, and the list pops up in the centre of the screen */
+@media(max-width:600px){
+  .flabel{font-size:11px;letter-spacing:.08em}
+  .flabel::before{display:none}
+  .dd-btn{padding:0 12px;font-size:15px}
+
+  .dd-backdrop.show{display:block;position:fixed;inset:0;background:#050d0899;z-index:90}
+  .dd-panel{position:fixed;inset:0;margin:auto;top:0;left:0;right:0;bottom:0;width:min(86vw,360px);min-width:0;max-width:none;height:fit-content;max-height:70vh;border:0;border-radius:16px;padding:6px 14px 14px;box-shadow:0 20px 60px #0007;z-index:95;animation:ddPop .2s ease}
+  .dd-head{display:block;font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:20px;color:var(--g);padding:16px 6px 12px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+  .dd-list li{padding:15px 12px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.dd-panel{animation:none}}

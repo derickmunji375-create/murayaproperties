@@ -48,16 +48,16 @@ if (featured) featured.innerHTML = PROPERTIES.slice(0, 3).map(card).join("");
 const plist = document.getElementById("plist");
 if (plist) {
   const PAGE_SIZE = 6; // properties shown per page: change this number to show more or fewer
-  const ft = document.getElementById("ftype"), fs = document.getElementById("fstatus"), count = document.getElementById("count"), pager = document.getElementById("pager");
+  const ft = document.getElementById("ftype"), fl = document.getElementById("flocation"), count = document.getElementById("count"), pager = document.getElementById("pager");
   let page = 1;
 
-  // Read filters and page number from the address bar (e.g. properties.html?type=House&page=2)
+  // Read filters and page number from the address bar (e.g. properties.html?type=House&area=Karen&page=2)
   const readURL = () => {
     const q = new URLSearchParams(location.search);
     ft.value = q.get("type") || "All";
-    fs.value = q.get("status") || "All";
+    fl.value = q.get("area") || "All";
     if (ft.selectedIndex < 0) ft.value = "All";
-    if (fs.selectedIndex < 0) fs.value = "All";
+    if (fl.selectedIndex < 0) fl.value = "All";
     page = Math.max(1, parseInt(q.get("page"), 10) || 1);
   };
 
@@ -65,7 +65,7 @@ if (plist) {
   const urlFor = n => {
     const u = new URLSearchParams();
     if (ft.value !== "All") u.set("type", ft.value);
-    if (fs.value !== "All") u.set("status", fs.value);
+    if (fl.value !== "All") u.set("area", fl.value);
     if (n > 1) u.set("page", n);
     const s = u.toString();
     return location.pathname + (s ? "?" + s : "");
@@ -97,12 +97,15 @@ if (plist) {
     return h;
   };
 
+  // A property's area can be one place ("Karen") or several (["Karen", "Kerarapon Drive"])
+  const inArea = (p, a) => [].concat(p.area || []).includes(a);
+
   const draw = scroll => {
-    const list = PROPERTIES.filter(p => (ft.value === "All" || p.type === ft.value) && (fs.value === "All" || p.status === fs.value));
+    const list = PROPERTIES.filter(p => (ft.value === "All" || p.type === ft.value) && (fl.value === "All" || inArea(p, fl.value)));
     const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
     page = Math.min(Math.max(page, 1), pages);
     const start = (page - 1) * PAGE_SIZE, shown = list.slice(start, start + PAGE_SIZE);
-    plist.innerHTML = shown.length ? shown.map(card).join("") : "<p class='mut'>No properties match these filters yet. Try another type or message us on WhatsApp.</p>";
+    plist.innerHTML = shown.length ? shown.map(card).join("") : "<p class='mut'>No properties match these filters yet. Try another type or location, or message us on WhatsApp.</p>";
     count.textContent = list.length
       ? "Showing " + (start + 1) + "–" + (start + shown.length) + " of " + list.length + " " + (list.length === 1 ? "property" : "properties")
       : "Showing 0 properties";
@@ -112,7 +115,7 @@ if (plist) {
 
   // Changing a filter goes back to page 1
   const onFilter = () => { page = 1; history.replaceState(null, "", urlFor(1)); draw(false); };
-  ft.addEventListener("change", onFilter); fs.addEventListener("change", onFilter);
+  ft.addEventListener("change", onFilter); fl.addEventListener("change", onFilter);
 
   // Page buttons: no full reload, and the back button steps through pages
   if (pager) pager.addEventListener("click", e => {
@@ -136,3 +139,119 @@ if (cf) cf.addEventListener("submit", e => {
   const v = id => document.getElementById(id).value;
   window.open(wa("Hello, my name is " + v("cname") + " (" + v("cphone") + "). " + v("cmsg")), "_blank");
 });
+
+// Custom dropdowns for the properties filters.
+// The real <select> stays hidden underneath, so filtering, the URL and pagination keep working.
+(function () {
+  const selects = document.querySelectorAll(".filters select");
+  if (!selects.length) return;
+
+  const backdrop = document.createElement("div");
+  backdrop.className = "dd-backdrop";
+  document.body.appendChild(backdrop);
+
+  const dds = [];
+  const closeAll = () => dds.forEach(d => d.close());
+  backdrop.addEventListener("click", closeAll);
+  document.addEventListener("click", e => { if (!e.target.closest(".dd")) closeAll(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
+  window.addEventListener("popstate", () => dds.forEach(d => d.sync()));
+
+  selects.forEach(sel => {
+    const wrap = sel.parentElement;
+    const lab = wrap.querySelector("label");
+    const title = lab ? lab.textContent : "Choose";
+    if (lab) lab.id = sel.id + "-label";
+
+    wrap.classList.add("dd");
+    sel.classList.add("dd-native");
+    sel.tabIndex = -1;
+    sel.setAttribute("aria-hidden", "true");
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "dd-btn";
+    btn.setAttribute("aria-haspopup", "listbox");
+    btn.setAttribute("aria-expanded", "false");
+    if (lab) btn.setAttribute("aria-labelledby", lab.id);
+    const val = document.createElement("span");
+    val.className = "dd-val";
+    btn.appendChild(val);
+
+    const panel = document.createElement("div");
+    panel.className = "dd-panel";
+    panel.hidden = true;
+    const head = document.createElement("div");
+    head.className = "dd-head";
+    head.textContent = title;
+    const list = document.createElement("ul");
+    list.className = "dd-list";
+    list.setAttribute("role", "listbox");
+    Array.from(sel.options).forEach(o => {
+      const li = document.createElement("li");
+      li.setAttribute("role", "option");
+      li.tabIndex = -1;
+      li.dataset.value = o.value;
+      li.textContent = o.text;
+      list.appendChild(li);
+    });
+    panel.append(head, list);
+    wrap.append(btn, panel);
+
+    const sync = () => {
+      const o = sel.options[sel.selectedIndex];
+      val.textContent = o ? o.text : "All";
+      wrap.classList.toggle("set", sel.value !== "All");
+      list.querySelectorAll("li").forEach(li => li.setAttribute("aria-selected", li.dataset.value === sel.value));
+    };
+
+    const close = () => {
+      panel.hidden = true;
+      wrap.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+      backdrop.classList.remove("show");
+    };
+
+    const open = () => {
+      closeAll();
+      panel.hidden = false;
+      wrap.classList.add("open");
+      btn.setAttribute("aria-expanded", "true");
+      backdrop.classList.add("show");
+      (list.querySelector('[aria-selected="true"]') || list.firstElementChild).focus();
+    };
+
+    const choose = v => {
+      if (sel.value !== v) {
+        sel.value = v;
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      sync();
+      close();
+      btn.focus();
+    };
+
+    btn.addEventListener("click", () => wrap.classList.contains("open") ? close() : open());
+    btn.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); open(); }
+    });
+    if (lab) lab.addEventListener("click", e => { e.preventDefault(); btn.focus(); });
+
+    list.addEventListener("click", e => {
+      const li = e.target.closest("li");
+      if (li) choose(li.dataset.value);
+    });
+    list.addEventListener("keydown", e => {
+      const items = Array.from(list.children), i = items.indexOf(document.activeElement);
+      if (e.key === "ArrowDown") { e.preventDefault(); items[Math.min(i + 1, items.length - 1)].focus(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); items[Math.max(i - 1, 0)].focus(); }
+      else if (e.key === "Home") { e.preventDefault(); items[0].focus(); }
+      else if (e.key === "End") { e.preventDefault(); items[items.length - 1].focus(); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (i >= 0) choose(items[i].dataset.value); }
+      else if (e.key === "Tab") close();
+    });
+
+    dds.push({ close, sync });
+    sync();
+  });
+})();
