@@ -571,3 +571,38 @@ body.gal-open{overflow:hidden}
   .dd-list li{padding:15px 12px;font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.dd-panel{animation:none}}
+
+
+/* logo + company name */
+.logo{gap:10px;min-width:0}
+.logo-text{display:flex;flex-direction:column;line-height:1.1;color:#fff}
+.logo-name{
+    font-family:'Playfair Display',Georgia,serif;
+    font-weight:600;
+    font-size:20px;
+    letter-spacing:.01em;
+    white-space:nowrap
+}
+.logo-sub{
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:#D8C9A5;          /* same gold as your footer */
+    margin-top:3px
+}
+
+/* tablets */
+@media(max-width:820px){
+    .logo-name{font-size:17px}
+    .logo-sub{font-size:10px;letter-spacing:.18em}
+}
+
+/* phones */
+@media(max-width:480px){
+    .logo{gap:8px}
+    .logo-name{font-size:15px}
+    .logo-sub{font-size:9px;letter-spacing:.14em}
+    .logo img{height:48px}
+}
+
