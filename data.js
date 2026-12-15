@@ -76,6 +76,134 @@ features: ["Flat,easily developed terrain", "Approximately 800 metres from the t
 
 
 /*14*/{ name: "PRIME QUARTER-ACRE PLOT FOR SALE", location: "KERARAPON DRIVE", area: "Kerarapon Drive", type: "Land", status: "For sale", price: "KES 24,000,000", description: "An excellent opportunity to own prime land in the prestigious Kerarapon Drive neighbourhood!", image: "/images2/image118.webp",images: ["/images2/image118.webp", "/images2/image119.webp","/images2/image1２０.webp","/images２/image１２１.webp"],
-features: ["Located in a serene and well-developed gated community", "Water and electricity readily available on site", "Tarmac road right upto the plot", "Beautiful scenic views","Surronded by elegant,modern maisonnettes","Peaceful,secure and well-established neighbourhood","Ideal for building a luxurious family home or a valuable investment"] }
+features: ["Located in a serene and well-developed gated community", "Water and electricity readily available on site", "Tarmac road right upto the plot", "Beautiful scenic views","Surronded by elegant,modern maisonnettes","Peaceful,secure and well-established neighbourhood","Ideal for building a luxurious family home or a valuable investment"] },
+
+/*15*/{ name: "LUXURY 5-BEDROOM VILLA", location: "KAREN", area: "Karen", type: "Apartments", status: "For let", price: "KES 700,000/month", description: "Set on a generous half acre compound,this beautiful residence offers spacious interiors,manicured gardens,ample parking,and a peaceful environment.Perfect for families, diplomats,and excecutives seeking privacy,comfort,and refined living", image: "/images/image142.webp",images: ["/images/image142.webp", "/images/image131.webp","/images/image132.webp","/images/image133.webp","/images/image134.webp","/images/image135.webp","/images/image136.webp","/images/image137.webp","/images/image138.webp","/images/image139.webp","/images/image140.webp","/images/image141.webp"],
+features: ["Spacious 5 bedroom villa",
+   "Set on a generous half acre compound",
+   "Generously sized living and dining areas",
+    "Beautifully landscaped gardens",
+    "Ample parking spaces",
+    "Peaceful,secure and well-established neighbourhood",
+    "Secure gated community"] },
+
+
+    /*16*/{ name: "ELEGANT 1-BEDROOM BUNGALOW", location: "KAREN,NAIROBI", area: "Karen", type: "Apartments", status: "For let", price: "KES 60,000/month", description: "Discover refined living in the serene suburbs of Karen. This beautifully designed 1-bedroom bungalow offers a perfect blend of modern luxury, comfort and nature, just minutes from Waterfront Karen and nearby shopping centres.", image: "/images/image147.webp",images: ["/images/image147.webp", "/images/image145.webp","/images/image146.webp","/images/image147.webp"],
+features: ["Spacious 1-bedroom layout with premium finishes.",
+   "Modern open-plan kitchen.",
+   "Expansive private garden, ideal for relaxation, barbecues and small events.",
+    "Unique ziplining feature within the compound",
+    "Bright interiors with plenty of natural light.",
+    "Quiet, leafy and secure environment.",
+    "Elegant driveway.",
+  "High-speed internet",
+"Backup water supply"] },
+
+
+/*17*/{ name: "LUXURY 1-BEDROOM COTTAGE", location: "KAREN,NAIROBI", area: "Karen", type: "Apartments", status: "For let", price: "KES 50,000/month", description: "The property offers a comfortable and modern living environment, conveniently located near The Waterfront, leading schools, Galleria Mall and other essential social amenities.", image: "/images/image149.webp",images: ["/images/image149.webp", "/images/image151.webp","/images/image152.webp","/images/image153.webp","/images/image154.webp","/images/image155.webp"],
+features: ["Elegant 1-bedroom cottage.",
+   "Quiet and secure neighbourhood.",
+   "Spacious fitted wardrobes.",
+    "Beautiful interior finishes.",
+    "Convenient location with easy access to social amenities"] },
+
+
+
+    /*18*/{ name: "LUXURY 7-BEDROOM RESIDENCE", location: "KAREN,NAIROBI", area: "Karen", type: "Houses", status: "For sale", price: "KES 200,000,000", description: "An exceptional luxury residence sitting on 0.5 acre in the prestigious New Kitusuru Estate.", image: "/images/image156.webp",images: ["/images/image156.webp", "/images/image157.webp","/images/image158.webp","/images/image159.webp"],
+features: ["7 spacious bedrooms, 5 ensuite, including a basement room.",
+   "Spacious sunken lounge and dining area opening onto a glass-covered shed.",
+   "Large master bedroom with a private balcony, walk-in closet and customised dressing table.",
+    "Fully equipped gym, with an adjoining half-basement room suitable for a wine cellar or prayer room",
+    "Detached guest house with two ensuite bedrooms and a balcony.",
+    "Gazebo above the gym.",
+  "Self-contained DSQ.",
+"Beautiful formal garden and kitchen garden.",
+"Fitted kitchen with two sinks, ironing counter, washing machine and pantry",
+"Spacious backyard with a dhobi sink, counter and drying lines.",
+"Fully automatic electric generator backup.",
+"Ample parking for at least 5 vehicles, including one sheltered parking space.",
+"Underground water storage capacity of 60,000 litres, plus reliable city council water supply.",
+"99-year leasehold title dating from 1989."] } ,
+
+
+
+/*19*/{ name: "LUXURY 5-BEDROOM MAISONETTE +2 DSQS", location: "KAREN,NAIROBI", area: "Karen", type: "Apartments", status: "For let", price: "KES 550,000/month", description: "Experience exceptional family living in this beautiful 5-bedroom all-ensuite maisonette, set within an exclusive half-acre estate in the prestigious Fair Acres neighbourhood, Karen.", image: "/images/image169.webp",images: ["/images/image169.webp","/images/image170.webp","/images/image160.webp", "/images/image161.webp","/images/image162.webp","/images/image163.webp","/images/image164.webp"],
+features: ["5 spacious all-ensuite bedrooms.",
+   "5 spacious all-ensuite bedrooms.",
+   "High ceilings.",
+    "Spacious family room.",
+    "Walking closet.",
+  "Modern Android 2.0 smart toilets.",
+"Beautifully manicured garden.",
+"Exclusive estate comprising only 10 units",
+"Very private and peaceful surroundings."] },
+
+
+/*20*/{ name: "STUNNING 3-BEDROOM BUNGALOW", location: "KAREN,NAIROBI", area: "Karen", type: "Apartments", status: "For let", price: "KES 200,000/month", description: "Experience comfortable and elegant living in this beautiful 3-bedroom bungalow, situated in a secure and serene gated community in the prestigious Karen neighbourhood.", image: "/images/image178.webp",images: ["/images/image178.webp","/images/image172.webp","/images/image173.webp","/images/image174.webp","/images/image175.webp","/images/image176.webp"],
+features: ["3 spacious ensuite bedrooms.",
+   "Beautifully manicured garden.",
+   "Spacious sunken lounge.",
+"Modern open-plan kitchen.",
+"Common washroom.",
+"Secure gated community.",
+"Peaceful and private residential environment.",
+"No pets allowed."] },
+
+
+
+/*21*/{ name: "LUXURY 5-BEDROOM HOUSE", location: "KAREN,NAIROBI", area: "Karen", type: "Apartments", status: "For let", price: "KES 250,000/month", description: "Experience luxury, comfort and privacy in this beautiful five-bedroom residence located in the prestigious Karen neighbourhood.", image: "/images/image180.webp",images: ["/images/image180.webp","/images/image180.webp","/images/image181.webp","/images/image182.webp","/images/image183.webp","/images/image184.webp","/images/image185.webp","/images/image186.webp"],
+features: ["5 spacious bedrooms",
+   "Private compound",
+   "Beautiful mature garden",
+"Cozy fireplace",
+"Generous living spaces",
+"Excellent location, just minutes from Galleria Mall",
+" Service charge included in the rent"] },
+
+
+
+/*22*/{ name: "LUXURY 5-BEDROOM VILLA", location: "KAREN,NAIROBI", area: "Karen", type: "Apartments", status: "For let", price: "KES 550,000/month", description: "Discover elegant living in this beautiful 5-bedroom villa, situated in the prestigious Karen neighbourhood along Bogani Road.", image: "/images/image189.webp",images: ["/images/image189.webp","/images/image190.webp","/images/image187.webp","/images/image188.webp","/images/image191.webp"],
+features: ["5 spacious, all-en-suite bedrooms.",
+   "Separate DSQ.",
+   "Beautifully fitted kitchen.",
+"Private swimming pool.",
+"Spacious and elegant living areas",
+"Exclusive compound shared by only two houses.",
+"Serene, secure and prestigious neighbourhood."] },
+
+
+
+/*23*/{ name: "EXCLUSIVE 5-BEDROOM HOUSE FOR SALE ", location: "KAREN,NAIROBI", area: "Karen", type: "Houses", status: "For sale", price: "KES 70,000,000", description: "Discover an exceptional opportunity to own a beautiful residence in the prestigious Karen neighbourhood, conveniently located near Resurrection Garden, with direct access via a tarmac road.", image: "/images/image198.webp",images: ["/images/image198.webp","/images/image197.webp","/images/image196.webp","/images/image195.webp","/images/image194.webp","/images/image193.webp","/images/image192.webp"],
+features: ["5 spacious all-en-suite bedrooms.",
+   "Sitting on a generous 0.7-acre parcel.",
+   "Prime Karen location.",
+"Easily accessible via a tarmac road.",
+"Spacious private compound",
+"Ideal for luxury family living or redevelopment investment."] },
+
+
+
+/*24*/{ name: " ELEGANT 4-BEDROOM ALL-ENSUITE HOUSE ", location: "NGONG,MATASIA", area: "Ngong", type: "Houses", status: "For sale", price: "KES 35,000,000", description: "Looking for a spacious, secure and beautifully maintained family home in a peaceful neighbourhood? This impressive 4-bedroom residence in Vet-Ngong offers comfort, privacy and excellent living standards.", image: "/images/image210.webp",images: ["/images/image210.webp","/images/image211.webp","/images/image212.webp","/images/image213.webp","/images/image214.webp"],
+features: ["4 spacious bedrooms, all ensuite.",
+   "Separate Servant's Quarter (SQ).",
+   "Solar backup power system.",
+"Modern water-heating system.",
+"Dedicated study and prayer room.",
+"Perimeter wall with electric security system.",
+"CCTV surveillance for enhanced security.",
+"Remote-controlled entrance gate.",
+"Beautifully landscaped and well-maintained garden.",
+"Ample parking space for more than 10 vehicles.",
+"Set on a generous quarter-acre (¼ acre) plot."] },
+
+
+
+
+
+
+
+
+
+
 
 ];
